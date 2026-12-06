@@ -68,7 +68,7 @@ Columns are the six questions. Rows are the six stages, from idea to proof. Ever
 </table>
 
 <details>
-<summary><b>📚 [Flisk docs, Helpdock](https://helpdock.flisk.si)</b> (a help center, not an app builder; paused until 2026-12-01, so it answers 503 for now)</summary>
+<summary><b>📚 [Flisk docs, Helpdock](https://helpdock.flisk.si)</b> (a help center, not an app builder; paused until 2027-01-01)</summary>
 
 Ask how to use Flisk in plain words: [`how do I start`, `docs for deploy`, or paste an error](https://helpdock.flisk.si).
 **MCP:** [`helpdock.flisk.si/mcp`](https://helpdock.flisk.si/mcp) · **Tools:** `search_docs`, `ask_help_center` · **Prompts:** none yet. Not in the Claude directory yet.
@@ -95,7 +95,7 @@ These are ideas, not services. There is no clickable `/mcp` URL until a host res
 
 | Product | What it does |
 | --- | --- |
-| [**Flisk Tools**](https://tools.flisk.si/) | Run small web and GitHub tools on your own GitHub, free. A store with no server, no database, no keys |
+| [**Flisk Tools**](https://github.com/flisk-sh/flisk-tools) | Run small web and GitHub tools on your own GitHub, free. A store with no server, no database, no keys |
 | [**DevEx Roadmap**](https://roadmap.flisk.si) | A community-edited map of local developer tools |
 | [**README Diagram**](https://diagram.flisk.si/) | Turns any README into an animated SVG diagram, no LLM |
 | [**Run My Agents**](https://run-my-agents.flisk.si/) | Claude Code, simplified. No server, no keys |
