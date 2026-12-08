@@ -78,3 +78,43 @@ test('Helpdock accepts the published pause only before expiry and only for its 5
   assert.equal((await checkUrl(url, planned, expiry)).ok, false);
   assert.equal((await checkUrl(url, unplanned, now)).ok, false);
 });
+
+test('MCP checks finish and cancel an SSE response that stays open', async () => {
+  const encoder = new TextEncoder();
+  let cancelled = false;
+  const body = new ReadableStream({
+    start(controller) {
+      controller.enqueue(encoder.encode(': heartbeat\r\n\r\ndata: ' + JSON.stringify({ ...initialized, id: 2 }) + '\r\n\r\n'));
+      controller.enqueue(encoder.encode('data: ' + JSON.stringify(initialized) + '\r'));
+      controller.enqueue(encoder.encode('\n\r\n'));
+    },
+    cancel() { cancelled = true; },
+  });
+  const result = checkUrl(mcp, async () => new Response(body, { headers: { 'content-type': 'text/event-stream' } }));
+  let timer;
+  try {
+    const reply = await Promise.race([result, new Promise((resolve) => { timer = setTimeout(() => resolve(null), 200); })]);
+    assert.equal(reply?.ok, true);
+    assert.equal(cancelled, true);
+  } finally {
+    clearTimeout(timer);
+  }
+});
+
+test('MCP checks accept a CR-only event without waiting for another chunk', async () => {
+  const body = new ReadableStream({
+    start(controller) {
+      controller.enqueue(new TextEncoder().encode('data: ' + JSON.stringify(initialized) + '\r\r'));
+    },
+  });
+  let timer;
+  try {
+    const reply = await Promise.race([
+      checkUrl(mcp, async () => new Response(body, { headers: { 'content-type': 'text/event-stream' } })),
+      new Promise((resolve) => { timer = setTimeout(() => resolve(null), 200); }),
+    ]);
+    assert.equal(reply?.ok, true);
+  } finally {
+    clearTimeout(timer);
+  }
+});
